@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 6.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="google-site-verification" content="4zmc5dCOR7a63YXOZx4mwqsC5dPpr0m2iWeI12w6wng">
+  <meta name="baidu-site-verification" content="fe6bba1d0d4e906fed87c9f7c2d1d09d">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha256-Z1K5uhUaJXA7Ll0XrZ/0JhX4lAtZFpT6jkKrEDT0drU=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" integrity="sha256-Vzbj7sDDS/woiFS3uNKo8eIuni59rjyNGtXfstRzStA=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous"></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"wnhyang.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":false,"version":"8.14.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":true,"style":null},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":true,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
+
+    <meta name="description" content="项目地址：https:&#x2F;&#x2F;github.com&#x2F;wnhyang&#x2F;coolGuard 前言 如果对此此项目还不了解可以先看下面两篇文章 基于规则引擎的风控决策系统介绍与演示 风控系统之规则条件&amp;操作增强，名单&amp;标签&amp;消息模版管理  正如前文所讲，开始分支开发了，规划中main对应开源主分支（功能有限），pro对应标准付费分支，当然未来可能还会有pro-max🥳，demo对应">
+<meta property="og:type" content="article">
+<meta property="og:title" content="基于规则引擎的决策系统开放在线体验了">
+<meta property="og:url" content="https://wnhyang.github.io/article/c1d213b2.html">
+<meta property="og:site_name" content="无奈何杨（wnhyang）">
+<meta property="og:description" content="项目地址：https:&#x2F;&#x2F;github.com&#x2F;wnhyang&#x2F;coolGuard 前言 如果对此此项目还不了解可以先看下面两篇文章 基于规则引擎的风控决策系统介绍与演示 风控系统之规则条件&amp;操作增强，名单&amp;标签&amp;消息模版管理  正如前文所讲，开始分支开发了，规划中main对应开源主分支（功能有限），pro对应标准付费分支，当然未来可能还会有pro-max🥳，demo对应">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/d827852f-9ea0-4d09-9d9d-8ac182a4057e.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/cf17ab7e-396e-4633-b305-5baefab6b651.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/cb27764c-a0cf-440f-bc23-6657365c1bef.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/32229c80-b496-4d4f-91b4-5f6cd97bc989.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/3a166c0f-4142-46b3-a76c-2b925bc4b634.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/0e7934cb-51a4-435e-bcfb-74351718512e.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/20c071a1-8c78-4235-8ba0-d94cebb912ae.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/054e9d5a-4c98-4261-b6e2-a40eee7331bc.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/bf44e475-f3fe-43cd-8f11-585c6945b7ee.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/6ef96ea1-38b7-4aa6-9b84-3883b9c359bd.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/f3d25ee9-af30-44b8-8e11-5ad868f8c9d2.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/fb41d1f5-c06c-4215-b1d8-8269321143f6.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/ed7404dd-7e51-472b-8299-fdf9a32f1eb4.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/ccce1689-ad50-4553-90bb-8feca16e88e8.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/22cd87c6-4dfb-45e0-9a96-06a2b421428c.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/226332b7-ffc6-403c-8205-06e1284fb200.png">
+<meta property="og:image" content="https://files.mdnice.com/user/55163/775503d7-487d-4b23-bc3b-708c4142f769.png">
+<meta property="article:published_time" content="2025-03-28T02:26:56.000Z">
+<meta property="article:modified_time" content="2025-03-30T05:52:46.035Z">
+<meta property="article:author" content="无奈何杨（wnhyang）">
+<meta property="article:tag" content="项目">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://files.mdnice.com/user/55163/d827852f-9ea0-4d09-9d9d-8ac182a4057e.png">
+
+
+<link rel="canonical" href="https://wnhyang.github.io/article/c1d213b2.html">
+
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://wnhyang.github.io/article/c1d213b2.html","path":"article/c1d213b2.html","title":"基于规则引擎的决策系统开放在线体验了"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>基于规则引擎的决策系统开放在线体验了 | 无奈何杨（wnhyang）</title>
+  
+
+
+
+
+
+
+  <script async defer data-website-id="" src=""></script>
+
+  <script defer data-domain="" src=""></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="无奈何杨（wnhyang）" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">无奈何杨（wnhyang）</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">I will keep to fight</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">50</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">229</span></a></li><li class="menu-item menu-item-rss"><a href="/atom.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup"><div class="search-header">
+  <span class="search-icon">
+    <i class="fa fa-search"></i>
+  </span>
+  <div class="search-input-container">
+    <input autocomplete="off" autocapitalize="off" maxlength="80"
+           placeholder="搜索..." spellcheck="false"
+           type="search" class="search-input">
+  </div>
+  <span class="popup-btn-close" role="button">
+    <i class="fa fa-times-circle"></i>
+  </span>
+</div>
+<div class="search-result-container no-result">
+  <div class="search-result-icon">
+    <i class="fa fa-spinner fa-pulse fa-5x"></i>
+  </div>
+</div>
+
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%89%8D%E8%A8%80"><span class="nav-number">1.</span> <span class="nav-text">前言</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9C%80%E8%BF%91"><span class="nav-number">2.</span> <span class="nav-text">最近</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A1%A8%E5%8D%95%E6%A0%A1%E9%AA%8C%E5%AE%8C%E5%96%84"><span class="nav-number">2.1.</span> <span class="nav-text">表单校验完善</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%B9%E9%87%8F%E5%8F%91%E5%B8%83"><span class="nav-number">2.2.</span> <span class="nav-text">批量发布</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8B%E4%BB%B6%E6%95%B0%E6%8D%AE"><span class="nav-number">2.3.</span> <span class="nav-text">事件数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E7%9B%B8%E5%85%B3"><span class="nav-number">2.4.</span> <span class="nav-text">部署相关</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E5%85%A8"><span class="nav-number">2.5.</span> <span class="nav-text">安全</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C"><span class="nav-number">3.</span> <span class="nav-text">在线体验</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%8D%E5%95%B0%E5%97%A6%E4%B8%80%E4%B8%8B"><span class="nav-number">3.1.</span> <span class="nav-text">再啰嗦一下</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F"><span class="nav-number">3.2.</span> <span class="nav-text">方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8"><span class="nav-number">3.3.</span> <span class="nav-text">使用</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%A4%E6%B5%81%E7%BE%A4"><span class="nav-number">4.</span> <span class="nav-text">交流群</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9C%AA%E6%9D%A5"><span class="nav-number">5.</span> <span class="nav-text">未来</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E6%96%87%E7%AB%A0"><span class="nav-number">6.</span> <span class="nav-text">其他文章</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="无奈何杨（wnhyang）"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">无奈何杨（wnhyang）</p>
+  <div class="site-description" itemprop="description">热爱、分享、生活</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">229</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">50</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/wnhyang" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;wnhyang" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i></a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.zhihu.com/people/wnhyang" title="Zhihu → https:&#x2F;&#x2F;www.zhihu.com&#x2F;people&#x2F;wnhyang" rel="noopener" target="_blank"><i class="fab fa-zhihu fa-fw"></i></a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:wnhyang@qq.com" title="E-Mail → mailto:wnhyang@qq.com" rel="noopener" target="_blank"><i class="fa fa-envelope fa-fw"></i></a>
+      </span>
+  </div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="sidebar-inner sidebar-blogroll">
+      <div class="links-of-blogroll animated">
+        <div class="links-of-blogroll-title"><i class="fa fa-globe fa-fw"></i>
+          链接
+        </div>
+        <ul class="links-of-blogroll-list">
+            <li class="links-of-blogroll-item">
+              <a href="https://www.yuque.com/wnh/share" title="https:&#x2F;&#x2F;www.yuque.com&#x2F;wnh&#x2F;share" rel="noopener" target="_blank">语雀分享</a>
+            </li>
+            <li class="links-of-blogroll-item">
+              <a href="https://github.com/wnhyang" title="https:&#x2F;&#x2F;github.com&#x2F;wnhyang" rel="noopener" target="_blank">GitHub</a>
+            </li>
+            <li class="links-of-blogroll-item">
+              <a href="https://www.zhihu.com/people/wnhyang" title="https:&#x2F;&#x2F;www.zhihu.com&#x2F;people&#x2F;wnhyang" rel="noopener" target="_blank">知乎</a>
+            </li>
+        </ul>
+      </div>
+    </div>
+        <div class="pjax">
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/article/12003acf.html" rel="bookmark">
+        <time class="popular-posts-time">2025-03-09</time>
+        <br>
+      阿里TTL+Log4j2+MDC实现轻量级日志链路追踪
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://wnhyang.github.io/article/c1d213b2.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="无奈何杨（wnhyang）">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="无奈何杨（wnhyang）">
+      <meta itemprop="description" content="热爱、分享、生活">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="基于规则引擎的决策系统开放在线体验了 | 无奈何杨（wnhyang）">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          基于规则引擎的决策系统开放在线体验了
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2025-03-28 10:26:56" itemprop="dateCreated datePublished" datetime="2025-03-28T10:26:56+08:00">2025-03-28</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2025-03-30 13:52:46" itemprop="dateModified" datetime="2025-03-30T13:52:46+08:00">2025-03-30</time>
+    </span>
+
+  
+    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span id="busuanzi_value_page_pv"></span>
+    </span>
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>8 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+        <p>项目地址：<a target="_blank" rel="noopener" href="https://github.com/wnhyang/coolGuard"
+class="uri">https://github.com/wnhyang/coolGuard</a></p>
+<h1 id="前言">前言</h1>
+<p>如果对此此项目还不了解可以先看下面两篇文章</p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/u5FmDX2kVDyeZ8FSTgDh2Q">基于规则引擎的风控决策系统介绍与演示</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/7De2jvMtEhQqvmsrybaRtA">风控系统之规则条件&amp;操作增强，名单&amp;标签&amp;消息模版管理</a></p>
+<p><img data-src="https://files.mdnice.com/user/55163/d827852f-9ea0-4d09-9d9d-8ac182a4057e.png" /></p>
+<p>正如前文所讲，开始分支开发了，规划中main对应开源主分支（功能有限），pro对应标准付费分支，当然未来可能还会有pro-max🥳，demo对应在线体验分支，目前是基于pro增加一些限制和不一样的东西。</p>
+<p>所以在线体验版本并不是开源版，会有些差别。</p>
+<h1 id="最近">最近</h1>
+<p>在开始之前还是先回顾一下最近做的事情吧！</p>
+<p>最近除了在main分支做优化更新外，还要在pro分支做规划中的事情，说起来是这么概括就够了，但是其实事情很多，不仅是前端后端项目的迭代优化，更重要还有除编程外的其他事情。</p>
+<p>其中花费时间最多的是在做开放在线体验上，因为这并不是简简单单的将服务部署在公网上这么简单的事，不过回头来看好像也就是这么简单的事情😂</p>
+<p>因为放在公网上总要考虑很多安全性上的问题，记得之前买的服务器因为配置了常用安全组，并设置了简单的密码导致服务数据全没了，收到了“比特币换数据的要挟”，不过还好那台服务器就是自己随便玩玩的，没什么重要数据。除了数据问题之外，更有甚者被黑客攻击后被作为挖矿服务器，频繁高CPU，并收到云厂商的告警通知法律法规发现挖矿脚本要本人确定，挺麻烦的。自那之后，在这方面就谨慎起来了，不管是开发测试，密码都尽可能设置的复杂一些🥲怕了怕了</p>
+<h2 id="表单校验完善">表单校验完善</h2>
+<p>完善表单校验，对于普通的字段的校验相对简单，对于系统中如复合条件的校验也做了加强。</p>
+<p>左/逻辑判断/右，递归等等。</p>
+<p><img data-src="https://files.mdnice.com/user/55163/cf17ab7e-396e-4633-b305-5baefab6b651.png" /></p>
+<p><img data-src="https://files.mdnice.com/user/55163/cb27764c-a0cf-440f-bc23-6657365c1bef.png" /></p>
+<p><img data-src="https://files.mdnice.com/user/55163/32229c80-b496-4d4f-91b4-5f6cd97bc989.png" /></p>
+<h2 id="批量发布">批量发布</h2>
+<p>抽象了发布组件，新增批量发布组件</p>
+<p><img data-src="https://files.mdnice.com/user/55163/3a166c0f-4142-46b3-a76c-2b925bc4b634.png" /></p>
+<h2 id="事件数据">事件数据</h2>
+<p>事件数据存储在ElasticSearch中，相关代码也只写在pro分支。</p>
+<p>这部分重点在于ES索引的设计与检索数据的实现。</p>
+<p>如下是目前事件数据页，支持复杂多条件查询</p>
+<p><img data-src="https://files.mdnice.com/user/55163/0e7934cb-51a4-435e-bcfb-74351718512e.png" /></p>
+<p>因为决策流配置还未完成，在面对多策略结果时，如何综合所有结果还在考虑中，所以目前所有结果都是“通过”。</p>
+<p><img data-src="https://files.mdnice.com/user/55163/20c071a1-8c78-4235-8ba0-d94cebb912ae.png" /></p>
+<p>同样高级搜索这里做了校验</p>
+<p><img data-src="https://files.mdnice.com/user/55163/054e9d5a-4c98-4261-b6e2-a40eee7331bc.png" /></p>
+<p>点击行即可看事件详细数据</p>
+<p><img data-src="https://files.mdnice.com/user/55163/bf44e475-f3fe-43cd-8f11-585c6945b7ee.png" /></p>
+<p>字段-指标-策略</p>
+<p><img data-src="https://files.mdnice.com/user/55163/6ef96ea1-38b7-4aa6-9b84-3883b9c359bd.png" /></p>
+<h2 id="部署相关">部署相关</h2>
+<p>上篇预热在线体验的文章也有展示</p>
+<p><img data-src="https://files.mdnice.com/user/55163/f3d25ee9-af30-44b8-8e11-5ad868f8c9d2.png" /></p>
+<p><img data-src="https://files.mdnice.com/user/55163/fb41d1f5-c06c-4215-b1d8-8269321143f6.png" /></p>
+<p>项目使用了云效的devops，采用Docker镜像部署方案，详细的如Dockerfile和docker-compose.yaml可以另开一篇文章讲。</p>
+<h2 id="安全">安全</h2>
+<p>要开放在线体验势必要考虑安全问题，包含服务器、中间件、账号、接口等等。</p>
+<p>后端项目也为一些接口增加了权限校验，在线体验一定会限制的！</p>
+<h1 id="在线体验">在线体验</h1>
+<h2 id="再啰嗦一下">再啰嗦一下</h2>
+<p>自己写的当然最为熟悉，对于目前有哪些问题，下一步怎么做，我是有比较清晰的规划的，但还是那句话，没有那么多时间精力啊🤪</p>
+<p>除了大方向的功能/流程/交互方式/表/接口等等，更细节的如使用什么组件，那个方法需要优化，大概什么样式都是考虑中的，这些平常都记录在我的todolist中，每完成一项就删除一项，或者迁移到产品说明书/备忘录中。</p>
+<h2 id="方式">方式</h2>
+<p><img data-src="https://files.mdnice.com/user/55163/ed7404dd-7e51-472b-8299-fdf9a32f1eb4.png" /></p>
+<p>关注公众号，私信或是加好友后，说明“在线体验”就好。</p>
+<p>我会分配一个专有账号，此账号会有权限限制（这当然是必须的，主要是一些查询和新增的权限，修改、删除等等是没有），而且账号默认有效期只有7天。</p>
+<p>如果人员过多，我会设置几个公用的账号（因为设置了同账号不允许多地登录，所以有挤掉的情况😅）。</p>
+<p>毕竟是自费服务器，还是要限制一下。</p>
+<p>当然这些只是此刻的规划，未来可能需要申请填写个人或公司信息、目的等等，也不一定，也有可能什么时候就关闭在线体验也不一定🙂‍↔︎️</p>
+<p>关于反馈问题的渠道，当然私信和私聊都是可以的。</p>
+<p>群聊的话，一直都没有，但如果开放在线体验了，想发一些公告，如：“维护中不可访问”，那么群聊就很有必要了。关于这个请看下面“交流群”。</p>
+<h2 id="使用">使用</h2>
+<p>关于系统如何工作的前面有很多文章了，不想在这里赘述了，未来尽量去补充详细的官方文档（产品、技术），敬请期待吧。</p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/u5FmDX2kVDyeZ8FSTgDh2Q">基于规则引擎的风控决策系统介绍与演示</a></p>
+<p>1、接口</p>
+<p>每配置一个接入就有三个接口可用，/test、/sync、/async如下，test需要登录，sync适合需要决策的场景，async不会决策。</p>
+<p><img data-src="https://files.mdnice.com/user/55163/ccce1689-ad50-4553-90bb-8feca16e88e8.png" /></p>
+<p>2、参数</p>
+<p>接口参数就是下图配置的这些</p>
+<p><img data-src="https://files.mdnice.com/user/55163/22cd87c6-4dfb-45e0-9a96-06a2b421428c.png" /></p>
+<p>在线体验中配置了已经一个策略，发送时注意必须的几个字段就行，如下</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span>  </span><br><span class="line"><span class="attr">&quot;appCode&quot;</span><span class="punctuation">:</span> <span class="string">&quot;app&quot;</span><span class="punctuation">,</span>  </span><br><span class="line"><span class="attr">&quot;policySetCode&quot;</span><span class="punctuation">:</span> <span class="string">&quot;appLogin&quot;</span><span class="punctuation">,</span>  </span><br><span class="line"><span class="attr">&quot;eventTime&quot;</span><span class="punctuation">:</span> <span class="string">&quot;&#123;&#123;$date.now&#125;&#125;&quot;</span><span class="punctuation">,</span>  </span><br><span class="line"><span class="attr">&quot;transSerialNo&quot;</span><span class="punctuation">:</span> <span class="string">&quot;&#123;% mock &#x27;uuid&#x27; %&#125;&quot;</span><span class="punctuation">,</span>  </span><br><span class="line"><span class="attr">&quot;eventCode&quot;</span><span class="punctuation">:</span> <span class="string">&quot;event1234&quot;</span>  </span><br><span class="line"><span class="punctuation">&#125;</span>  </span><br></pre></td></tr></table></figure>
+<p>平常我都是使用下面这种方式发的</p>
+<p><img data-src="https://files.mdnice.com/user/55163/226332b7-ffc6-403c-8205-06e1284fb200.png" /></p>
+<p>curl参考，mock的数据</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">curl --location --request POST &#x27;http://127.0.0.1:8081/decision/public/sync&#x27;   </span><br><span class="line">--header &#x27;Content-Type: application/json&#x27;   </span><br><span class="line">--data-raw &#x27;&#123;  </span><br><span class="line">&quot;appCode&quot;: &quot;app&quot;,  </span><br><span class="line">&quot;policySetCode&quot;: &quot;appLogin&quot;,  </span><br><span class="line">&quot;eventTime&quot;: &quot;2025-03-29 23:31:31&quot;,  </span><br><span class="line">&quot;transTime&quot;: &quot;2025-03-29 23:31:31&quot;,  </span><br><span class="line">&quot;transAmount&quot;: 1098.52734,  </span><br><span class="line">&quot;transSerialNo&quot;: &quot;9b926aae-3379-4845-8e91-b9c5913dc118&quot;,  </span><br><span class="line">&quot;payerAccount&quot;: &quot;123456&quot;,  </span><br><span class="line">&quot;payeeAccount&quot;: &quot;654321&quot;,  </span><br><span class="line">&quot;payeeName&quot;: &quot;薛娜&quot;,  </span><br><span class="line">&quot;payerName&quot;: &quot;董军&quot;,  </span><br><span class="line">&quot;payeeType&quot;: &quot;反外合年他&quot;,  </span><br><span class="line">&quot;payerType&quot;: &quot;龙和民角&quot;,  </span><br><span class="line">&quot;payeeRiskRating&quot;: &quot;HIGH&quot;,  </span><br><span class="line">&quot;payerRiskRating&quot;: &quot;HIGH&quot;,  </span><br><span class="line">&quot;payeeBankName&quot;: &quot;ABC Bank&quot;,  </span><br><span class="line">&quot;payerBankName&quot;: &quot;XYZ Bank&quot;,  </span><br><span class="line">&quot;payeeAddress&quot;: &quot;罗平县 福建省 上海市&quot;,  </span><br><span class="line">&quot;payerAddress&quot;: &quot;改则县 广西壮族自治区 泰州市&quot;,  </span><br><span class="line">&quot;payeePhoneNumber&quot;: &quot;18104207857&quot;,  </span><br><span class="line">&quot;payerPhoneNumber&quot;: &quot;18654274834&quot;,  </span><br><span class="line">&quot;payeeIDNumber&quot;: &quot;640000200005293830&quot;,  </span><br><span class="line">&quot;payerIDNumber&quot;: &quot;630000197905127364&quot;,  </span><br><span class="line">&quot;payeeIDCountryRegion&quot;: &quot;US&quot;,  </span><br><span class="line">&quot;payerIDCountryRegion&quot;: &quot;US&quot;,  </span><br><span class="line">&quot;ip&quot;: &quot;134.172.96.72&quot;,  </span><br><span class="line">&quot;lonAndLat&quot;: &quot;4.514,134.44342&quot;,  </span><br><span class="line">&quot;account&quot;: &quot;019741048&quot;,  </span><br><span class="line">&quot;deviceId&quot;: &quot;e&quot;,  </span><br><span class="line">&quot;bindDevice&quot;: &quot;true&quot;,  </span><br><span class="line">&quot;eventCode&quot;: &quot;event1234&quot;  </span><br><span class="line">&#125;&#x27;  </span><br></pre></td></tr></table></figure>
+<p>3、响应</p>
+<p>响应结果自己试一下吧。</p>
+<p>服务器日志大概如下，目前影响耗时也还好。</p>
+<p><img data-src="https://files.mdnice.com/user/55163/775503d7-487d-4b23-bc3b-708c4142f769.png" /></p>
+<p>从决策的角度来看，这一步已经结束了，接下来就是调用方如何使用决策结果了，当然反馈机制也是需要的。</p>
+<p>4、验证</p>
+<p>参考前面的事件数据查看是否符合规则配置，是否按照策略运行。</p>
+<h1 id="交流群">交流群</h1>
+<p>交流群其实我是比较推荐qq频道的，因为几点</p>
+<ul>
+<li><p>成员数量上限高</p></li>
+<li><p>无论加入时间，历史消息可见</p></li>
+<li><p>不仅仅是聊天，还有帖子</p></li>
+<li><p>等等</p></li>
+</ul>
+<p>交流群可作为官方通知，因为公众号是有消息限制的，所以这种交流群是最好的，另外可以听到大家的声音，有利于我们的共同成长</p>
+<p>至于共同开发/运营，也还在考虑中。</p>
+<h1 id="未来">未来</h1>
+<p>不管是开放在线体验还是交流群都是需要精力去运营的，个人精力实在有限，我也想把一天掰开来用，还想拔几根毫毛生成几个分身呢🥹但实在是没空啊！</p>
+<p>开源版大概就是修修补补了，pro应该会成为未来主要重心。</p>
+<h1 id="其他文章">其他文章</h1>
+<p>全局</p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/bCZvLLrtAvp3vGaIluHYyA">规则引擎可以应用于哪些系统，用户画像、触达、风控、推荐、监控...</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/u5FmDX2kVDyeZ8FSTgDh2Q">基于规则引擎的风控决策系统介绍与演示</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/FQ6PgCjppuZiTUCawD9lVQ">风控系统之规则重复触发</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/soyeu4iC19dM2VkPeqZZPQ">LiteFlow上下文与组件设计，数据依赖梳理</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/ycAInj9obPa9ZJqXsskx6A">交易事件的生命周期，事前事中事后风控，结果通知/回调</a></p>
+<p>策略/规则篇</p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/m0isU0Gd9unHZLaf5wd0-g">风控系统之普通规则条件，使用LiteFlow实现</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/XHkJFLormIKteoBiAygFew">风控系统之通用规则条件设计，算术单元/逻辑单元/函数式接口</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/_5Cc5IMd1nmJa3asVVV05g">LiteFlow决策系统的策略模式，顺序、最坏、投票、权重</a></p>
+<p>指标篇</p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/DDtkjJUGjI7WehADtiWL9A">风控系统指标计算/特征提取分析与实现01，Redis、Zset、模版方法</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/aWwGnSMLRtLA-ZMPUkbJoA">基于LiteFlow的风控系统指标版本控制</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/tNoM8uVHUsxD_YHEzMtFQA">风控系统指标版本管理，前端实现</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/jYMaOFMfJ8h_TCeqmqNGKA">风控系统之指标回溯，历史数据重跑</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/4ngljYekpiklpfpxuG3Wkw">业务链指标，用户行为模式识别，埋点系统</a></p>
+<p>数据篇</p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/FIj6cV61bTi9YRMizj4gRQ">风控系统之数据服务，名单、标签、IP、设备、地理信息、征信等</a></p>
+<p><a
+target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/oFsyvhc-BrBDxLedPW7VkQ">GeoHash处理经纬度，降维，空间填充曲线</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>Buy me a coffee</div>
+  <button>
+    赞赏
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/wechatpay.webp" alt="无奈何杨（wnhyang） 微信">
+        <span>微信</span>
+      </div>
+      <div>
+        <img src="/images/alipay.webp" alt="无奈何杨（wnhyang） 支付宝">
+        <span>支付宝</span>
+      </div>
+
+  </div>
+</div>
+
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>本文作者： </strong>无奈何杨（wnhyang）
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://wnhyang.github.io/article/c1d213b2.html" title="基于规则引擎的决策系统开放在线体验了">https://wnhyang.github.io/article/c1d213b2.html</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="followme">
+  <span>欢迎关注我的其它发布渠道</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/images/wechat_channel.webp">
+            <span class="icon">
+              <i class="fab fa-weixin"></i>
+            </span>
+
+            <span class="label">WeChat</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="https://www.zhihu.com/people/wnhyang">
+            <span class="icon">
+              <i class="fab fa-zhihu"></i>
+            </span>
+
+            <span class="label">Zhihu</span>
+          </a>
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/%E9%A1%B9%E7%9B%AE/" rel="tag"># 项目</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/article/55f89c19.html" rel="prev" title="三方数据管理-远程接口调用，供应商&服务接口抽象分析">
+                  <i class="fa fa-chevron-left"></i> 三方数据管理-远程接口调用，供应商&服务接口抽象分析
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/article/a50aac1c.html" rel="next" title="置顶声明">
+                  置顶声明 <i class="fa fa-chevron-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+
+<div class="copyright">
+  &copy; 
+  <span itemprop="copyrightYear">2025</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">无奈何杨（wnhyang）</span>
+</div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+      <span>站点总字数：</span>
+    <span title="站点总字数">320k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span>站点阅读时长 &asymp;</span>
+    <span title="站点阅读时长">19:22</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="总访问量">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+  <a href="https://github.com/wnhyang" class="github-corner" title="Follow me on GitHub" aria-label="Follow me on GitHub" rel="noopener" target="_blank"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+
+  
+  <script size="300" alpha="0.6" zIndex="-1" src="https://cdnjs.cloudflare.com/ajax/libs/ribbon.js/1.0.2/ribbon.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js" integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/4.0.7/pangu.min.js" integrity="sha256-j+yj56cdEY2CwkVtGyz18fNybFGpMGJ8JxG3GSyO2+I=" crossorigin="anonymous"></script>
+<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/next-boot.js"></script><script src="/js/pjax.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
+<script src="/js/third-party/search/local-search.js"></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/9.2.2/mermaid.min.js","integrity":"sha256-o5AUfgOkNFWuInA78GVCoVdGoN9eTaB3Hxu+ep7TTrY="}}</script>
+  <script src="/js/third-party/tags/mermaid.js"></script>
+
+  <script src="/js/third-party/fancybox.js"></script>
+
+  <script src="/js/third-party/pace.js"></script>
+
+  
+  <script data-pjax async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/2.3.0/quicklink.umd.js" integrity="sha256-yvJQOINiH9fWemHn0vCA5lsHWJaHs6/ZmO+1Ft04SvM=" crossorigin="anonymous"></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://wnhyang.github.io/article/c1d213b2.html"}</script>
+  <script src="/js/third-party/quicklink.js"></script>
+
+</body>
+</html>

@@ -6,7 +6,7 @@
   <link href="https://wnhyang.github.io/atom.xml" rel="self"/>
   
   <link href="https://wnhyang.github.io/"/>
-  <updated>2025-03-23T14:46:58.739Z</updated>
+  <updated>2025-03-30T05:56:55.125Z</updated>
   <id>https://wnhyang.github.io/</id>
   
   <author>
@@ -17,11 +17,59 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
+    <title>置顶声明</title>
+    <link href="https://wnhyang.github.io/article/a50aac1c.html"/>
+    <id>https://wnhyang.github.io/article/a50aac1c.html</id>
+    <published>2025-03-30T05:54:25.000Z</published>
+    <updated>2025-03-30T05:56:55.125Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h1 id=&quot;博客停更了&quot;&gt;博客停更了&lt;/h1&gt;
+&lt;p&gt;因为个人博客运营比不上现如今的微信公众号等等渠道，所以今后所有内容统一更新在微信公众号和语雀中。&lt;/p&gt;
+&lt;p&gt;个人语雀：&lt;a</summary>
+        
+      
+    
+    
+    
+    
+  </entry>
+  
+  <entry>
+    <title>基于规则引擎的决策系统开放在线体验了</title>
+    <link href="https://wnhyang.github.io/article/c1d213b2.html"/>
+    <id>https://wnhyang.github.io/article/c1d213b2.html</id>
+    <published>2025-03-28T02:26:56.000Z</published>
+    <updated>2025-03-30T05:52:46.035Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;p&gt;项目地址：&lt;a href=&quot;https://github.com/wnhyang/coolGuard&quot;
+class=&quot;uri&quot;&gt;https://github.com/wnhyang/coolGuard&lt;/a&gt;&lt;/p&gt;
+&lt;h1</summary>
+        
+      
+    
+    
+    
+    
+    <category term="项目" scheme="https://wnhyang.github.io/tags/%E9%A1%B9%E7%9B%AE/"/>
+    
+  </entry>
+  
+  <entry>
     <title>三方数据管理-远程接口调用，供应商&amp;服务接口抽象分析</title>
     <link href="https://wnhyang.github.io/article/55f89c19.html"/>
     <id>https://wnhyang.github.io/article/55f89c19.html</id>
     <published>2025-03-23T14:17:39.000Z</published>
-    <updated>2025-03-23T14:46:58.739Z</updated>
+    <updated>2025-03-23T14:47:31.054Z</updated>
     
     
       
@@ -700,94 +748,6 @@ class=&quot;uri&quot;&gt;https://github.com/wnhyang/coolGuard/&lt;/a&gt;&lt;/p&g
     <category term="项目" scheme="https://wnhyang.github.io/tags/%E9%A1%B9%E7%9B%AE/"/>
     
     <category term="Mybatis/Mybatis-plus" scheme="https://wnhyang.github.io/tags/Mybatis-Mybatis-plus/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>基于LiteFlow的风控系统指标版本控制</title>
-    <link href="https://wnhyang.github.io/article/779e706d.html"/>
-    <id>https://wnhyang.github.io/article/779e706d.html</id>
-    <published>2024-11-22T14:01:40.000Z</published>
-    <updated>2024-11-24T14:10:44.144Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;个人博客：&lt;a
-href=&quot;https://wnhyang.github.io/&quot;&gt;无奈何杨（wnhyang）&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;个人语雀：&lt;a href=&quot;https://www.yuque.com/wnhyang&quot;
-title=&quot;wnhyang&quot;&gt;wnhyang&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;共享语雀：&lt;a href=&quot;https://www.yuque.com/wnh&quot;
-title=&quot;在线知识共享&quot;&gt;在线知识共享&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Github：&lt;a href=&quot;https://github.com/wnhyang&quot;&gt;wnhyang -
-Overview&lt;/a&gt;&lt;/p&gt;
-&lt;hr /&gt;
-&lt;h1 id=&quot;更新日志&quot;&gt;更新日志&lt;/h1&gt;
-&lt;p&gt;最近关于&lt;a href=&quot;https://github.com/wnhyang/coolGuard&quot;
-class=&quot;uri&quot;&gt;https://github.com/wnhyang/coolGuard&lt;/a&gt;此项目更新了如下内容：&lt;a
-href=&quot;https://github.com/wnhyang/coolGuard/commits/main/&quot;
-class=&quot;uri&quot;&gt;https://github.com/wnhyang/coolGuard/commits/main/&lt;/a&gt;&lt;/p&gt;
-&lt;figure&gt;
-&lt;img data-src=&quot;https://jsd.cdn.zzko.cn/gh/wnhyang/picx-images-hosting@master/20241122/image.8s3c5m5y64.webp&quot;
-alt=&quot;image&quot; /&gt;
-&lt;figcaption aria-hidden=&quot;true&quot;&gt;image&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;p&gt;继前文GeoHash后项目又有了一些更新主要有：&lt;/p&gt;
-&lt;p&gt;1、【一般】增加了新的指标类型，历史取值。&lt;/p&gt;
-&lt;p&gt;2、【重要】更改表的关联关系，使用唯一索引而不是自增id。&lt;/p&gt;
-&lt;p&gt;这里很有必要展开一下，之前的所有表关系都是通过数据库自增id关联的，这有很大的弊端，尤其影响之后的计划（如：策略/规则/指标等导入导出，chain版本控制等），所以这个变化很有必要。&lt;/p&gt;
-&lt;p&gt;3、【一般】增加缓存删除，增加了一些场景的缓存删除，保障缓存-数据库一致性。&lt;/p&gt;
-&lt;p&gt;4、【一般】增加基础参数查询，主要包括一些常量枚举的查询，如指标类型、字段类型、逻辑操作等等。&lt;/p&gt;
-&lt;p&gt;5、【一般】完善注解校验。&lt;/p&gt;
-&lt;p&gt;6、【重要】增加指标版本控制。&lt;/p&gt;
-&lt;p&gt;如题，本篇文章将围绕指标版本控制详细展开，匆匆做完，就来分享，如有问题请指正！&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="项目" scheme="https://wnhyang.github.io/tags/%E9%A1%B9%E7%9B%AE/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>GeoHash处理经纬度，降维，空间填充曲线</title>
-    <link href="https://wnhyang.github.io/article/3bc09f34.html"/>
-    <id>https://wnhyang.github.io/article/3bc09f34.html</id>
-    <published>2024-11-10T02:31:46.000Z</published>
-    <updated>2024-11-10T12:52:53.488Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;个人博客：&lt;a
-href=&quot;https://wnhyang.github.io/&quot;&gt;无奈何杨（wnhyang）&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;个人语雀：&lt;a href=&quot;https://www.yuque.com/wnhyang&quot;
-title=&quot;wnhyang&quot;&gt;wnhyang&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;共享语雀：&lt;a href=&quot;https://www.yuque.com/wnh&quot;
-title=&quot;在线知识共享&quot;&gt;在线知识共享&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;Github：&lt;a href=&quot;https://github.com/wnhyang&quot;&gt;wnhyang -
-Overview&lt;/a&gt;&lt;/p&gt;
-&lt;hr /&gt;
-&lt;h1 id=&quot;参考&quot;&gt;参考&lt;/h1&gt;
-&lt;p&gt;&lt;a href=&quot;https://segmentfault.com/a/1190000042971576&quot;
-class=&quot;uri&quot;&gt;https://segmentfault.com/a/1190000042971576&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a
-href=&quot;https://blog.csdn.net/qq_43777978/article/details/116426235&quot;&gt;GeoHash原理以及代码实现_geohash编码-CSDN博客&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a
-href=&quot;https://blog.csdn.net/qq_43777978/article/details/116170385&quot;&gt;GeoHash代码实现--java_geohash
-java代码示例-CSDN博客&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a
-href=&quot;https://www.lddgo.net/convert/distance&quot;&gt;在线经纬度距离计算&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;http://geohash.co/&quot; class=&quot;uri&quot;&gt;http://geohash.co/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://geohash.jorren.nl/&quot;
-class=&quot;uri&quot;&gt;https://geohash.jorren.nl/&lt;/a&gt;&lt;/p&gt;
-&lt;h1 id=&quot;简介&quot;&gt;简介&lt;/h1&gt;
-&lt;p&gt;&lt;code&gt;Geohash&lt;/code&gt;是一种用于标识地理位置的编码方法。它将经纬度坐标转换为一个简短的字符串，这个字符串可以用来表示地球上的任意位置。&lt;code&gt;Geohash&lt;/code&gt;的特点是，编码的长度越长，表示的位置就越精确；反之，编码越短，则表示的位置范围就越大。&lt;/p&gt;
-&lt;p&gt;接下来我们来一起探究一下这是个什么东西，有什么用？&lt;/p&gt;
-&lt;p&gt;参考的文章讲的也是非常不错，这里就啰嗦整理一下，并引申一下了。&lt;/p&gt;</summary>
-    
-    
-    
-    
-    <category term="数据结构&amp;算法" scheme="https://wnhyang.github.io/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84-%E7%AE%97%E6%B3%95/"/>
-    
-    <category term="项目" scheme="https://wnhyang.github.io/tags/%E9%A1%B9%E7%9B%AE/"/>
     
   </entry>
   
