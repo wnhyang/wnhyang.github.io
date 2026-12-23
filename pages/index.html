@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- 本文件由 tools/pages.mjs 自动生成，请勿手工编辑 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>独立页面</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fafafa; --fg: #222; --muted: #666; --line: #e3e3e3; --card: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #161616; --fg: #eee; --muted: #a0a0a0; --line: #2c2c2c; --card: #1e1e1e; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 48px 20px;
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    header { margin-bottom: 32px; }
+    header h1 { margin: 0 0 6px; font-size: 26px; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; }
+    .grid { display: grid; gap: 14px; }
+    .card {
+      display: block;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .15s;
+    }
+    .card:hover { border-color: var(--muted); }
+    .card h2 { margin: 0 0 4px; font-size: 17px; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+    .card footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+    .tag { padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; }
+    .empty { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>独立页面</h1>
+      <p>一些不按博客文章格式组织的静态小页面。</p>
+    </header>
+    <div class="grid">
+    <a class="card" href="./hello/">
+      <h2>Hello</h2>
+      <p>独立 HTML 页面示例，可随时删除</p>
+      <footer>
+        <time>2026-12-23</time>
+        <span class="tag">示例</span>
+      </footer>
+    </a>
+    </div>
+  </main>
+</body>
+</html>
