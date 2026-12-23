@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>互联网系统安全全景手册</title>
+<style>
+:root{
+  --bg:#f3f5f8;--card:#ffffff;--text:#1b2330;--muted:#65707f;--border:#e2e6ec;
+  --accent:#2f6feb;--accent-soft:#eaf1ff;
+  --red:#c9252d;--red-soft:#fdeeee;--amber:#a86400;--amber-soft:#fff5e2;--green:#157a3c;--green-soft:#e8f6ed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:14px}
+.layout{display:flex;max-width:1440px;margin:0 auto}
+.sidebar{width:264px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 18px 40px;border-right:1px solid var(--border);background:var(--card)}
+.brand{font-size:16px;font-weight:700;letter-spacing:.02em;margin-bottom:4px}
+.brand-sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+.search{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);font-size:13px;color:var(--text);outline:none;margin-bottom:16px}
+.search:focus{border-color:var(--accent);background:#fff}
+.nav-group{font-size:11px;color:var(--muted);letter-spacing:.08em;margin:14px 0 6px 8px}
+.nav a{display:flex;gap:9px;align-items:baseline;text-decoration:none;color:var(--text);font-size:13px;padding:7px 10px;border-radius:8px;transition:background .15s}
+.nav a:hover{background:var(--bg)}
+.nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav a .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);width:18px;flex:none}
+.nav a.active .n{color:var(--accent)}
+main{flex:1;min-width:0;padding:34px 44px 80px}
+.hero{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:34px 36px;margin-bottom:26px}
+.hero h1{font-size:27px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+.hero p{color:var(--muted);font-size:14px;max-width:820px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 16px;font-size:12px;color:var(--muted)}
+.stat b{display:block;font-size:18px;color:var(--text);font-weight:700}
+.tip{background:var(--accent-soft);border-radius:12px;padding:14px 18px;font-size:13px;color:#26466f;margin-bottom:30px}
+.tip b{color:var(--accent)}
+section{margin-bottom:40px;scroll-margin-top:24px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.sec-no{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:4px 9px;margin-top:4px;flex:none}
+.sec-head h2{font-size:20px;font-weight:700;line-height:1.4}
+.sec-head .desc{font-size:13px;color:var(--muted);margin-top:2px}
+.item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:12px;transition:box-shadow .15s,border-color .15s}
+.item:hover{border-color:#cdd6e2;box-shadow:0 4px 16px rgba(30,60,110,.06)}
+.item-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);flex:none}
+.item-head h3{font-size:15px;font-weight:600}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;flex:none}
+.tag.high{color:var(--red);background:var(--red-soft)}
+.tag.mid{color:var(--amber);background:var(--amber-soft)}
+.tag.base{color:var(--green);background:var(--green-soft)}
+.cols{display:grid;grid-template-columns:1.05fr 1fr 1.25fr;gap:22px}
+.col-t{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.col-t.ex{color:#4b5563;background:#eef1f5}
+.col-t.risk{color:var(--red);background:var(--red-soft)}
+.col-t.fix{color:var(--green);background:var(--green-soft)}
+.col p{font-size:13px;color:#3d4756;line-height:1.75}
+.hidden{display:none}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 0}
+@media (max-width:1024px){
+  .sidebar{display:none}
+  main{padding:24px 18px 60px}
+  .cols{grid-template-columns:1fr;gap:12px}
+  .hero{padding:24px 20px}
+  .hero h1{font-size:22px}
+}
+@media print{
+  .sidebar,.search{display:none}
+  body{background:#fff}
+  .item{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">互联网系统安全全景</div>
+    <div class="brand-sub">分类 · 案例 · 隐患 · 防护</div>
+    <input class="search" id="search" type="search" placeholder="搜索关键词，如：验证码 / 越权 / 支付">
+    <div class="nav-group">账户与人机</div>
+    <nav class="nav">
+      <a href="#s1"><span class="n">01</span>认证与账号安全</a>
+      <a href="#s2"><span class="n">02</span>验证码与人机对抗</a>
+      <a href="#s3"><span class="n">03</span>访问控制与权限</a>
+    </nav>
+    <div class="nav-group">输入与业务</div>
+    <nav class="nav">
+      <a href="#s4"><span class="n">04</span>注入与输入校验</a>
+      <a href="#s5"><span class="n">05</span>业务逻辑安全</a>
+      <a href="#s6"><span class="n">06</span>接口与第三方集成</a>
+    </nav>
+    <div class="nav-group">链路与数据</div>
+    <nav class="nav">
+      <a href="#s7"><span class="n">07</span>会话、传输与浏览器</a>
+      <a href="#s8"><span class="n">08</span>数据安全与隐私</a>
+      <a href="#s9"><span class="n">09</span>客户端与供应链</a>
+      <a href="#s10"><span class="n">10</span>文件与资源安全</a>
+    </nav>
+    <div class="nav-group">底座与对抗</div>
+    <nav class="nav">
+      <a href="#s11"><span class="n">11</span>基础设施与配置</a>
+      <a href="#s12"><span class="n">12</span>风控与黑产对抗</a>
+      <a href="#s13"><span class="n">13</span>安全运营与合规</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h1>互联网系统安全全景手册</h1>
+      <p>按攻击面把互联网系统常见安全问题拆成 13 个领域，每条给出典型例子、真实隐患与可落地的防护措施。适用于安全评审、研发自检和面试/培训梳理。</p>
+      <div class="stats">
+        <div class="stat"><b>13</b>安全域</div>
+        <div class="stat"><b>87</b>风险条目</div>
+        <div class="stat"><b>5</b>攻击层层级</div>
+        <div class="stat"><b>3</b>维度：例子 / 隐患 / 防护</div>
+      </div>
+    </div>
+
+    <div class="tip"><b>使用提示：</b>左侧可按分类跳转，顶部搜索框可实时过滤条目。安全问题的根因往往只有几类：<b>信任了不可信输入</b>、<b>把安全校验放在客户端</b>、<b>缺少服务端权威校验与限流</b>、<b>权限与数据边界不清</b>。排查时先问这四句，命中率很高。</div>
+
+    <!-- 01 -->
+    <section id="s1">
+      <div class="sec-head"><span class="sec-no">01</span><div><h2>认证与账号安全</h2><div class="desc">谁是你：注册、登录、找回、多因素认证。账号是黑产的首要目标。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">1.1</span><h3>注册前置人机校验缺失</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>注册/登录接口只校验手机号格式，短信发出前没有滑块、图形验证码或行为验证；脚本可以毫秒级批量提交注册请求。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>接码平台可批量产号，小号被用于薅羊毛、刷量、诈骗和洗钱；短信费用被瞬间刷空；虚假账号污染用户体系。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>短信发出前先过人机验证（滑块/行为验证/人脸）；按 IP、设备、号段、手机号多维度限频；注册接口做风控评分；新账号能力降级（限领券、限提现）；接入设备指纹与黑名单。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">1.2</span><h3>短信 / 邮箱验证码滥用</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>发送验证码接口无图形前置、无频率限制，被拿来对他人手机号做短信轰炸；验证码 6 位纯数字、有效期 10 分钟、可无限重试。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>短信通道费被恶意消耗；陌生人被骚扰并投诉平台；验证码可被穷举或重复使用，账号被接管。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>发送前强制人机校验；手机号 + IP + 设备 + 全局四维限流（如 60 秒 1 次、单号每天 10 次）；验证码一次性、5 分钟失效、错误 5 次作废；短信内容不暴露业务细节；通道余额告警。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">1.3</span><h3>撞库与凭证填充</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>用其他平台泄露的账号密码库批量尝试登录；同一个密码在多个系统复用，攻击者拿一套密码横扫多个站点。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>大量账号被接管，进而导致个人信息、资金、订单数据泄露，甚至被用于二次诈骗。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>登录时比对弱口令与已泄露密码库；失败次数限制 + 验证码；新设备/异地登录二次验证；异常登录检测与告警；引导开启 MFA。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">1.4</span><h3>暴力破解与弱口令</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>后台账号 admin/123456；登录接口无验证码、无锁定；提示“用户名不存在 / 密码错误”可枚举账号；默认口令从未修改。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>后台被直接登录，攻击者获得管理权限，可改数据、植入后门、导出用户信息。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>统一错误提示、失败指数退避与锁定；强密码策略与定期检查；默认口令上线前强制修改；管理后台限制来源 IP 或走 VPN；登录审计与异地告警。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">1.5</span><h3>会话固定与 JWT 缺陷</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>登录前后 sessionid 不变；JWT 使用弱密钥或允许 alg=none，不校验 exp/aud，甚至把密码、手机号明文放进 payload。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>会话可被预测或劫持；JWT 可被伪造、永不过期，用户退出后仍能继续访问。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>登录成功后重建会话；JWT 使用强随机密钥并严格校验 alg/exp/aud；短期 access token + refresh 轮换；退出与改密时使旧令牌失效（黑名单或版本号）。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">1.6</span><h3>密码找回与重置越权</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>重置链接 token 可预测、不过期、可重复使用；修改 userId 即可重置他人密码；重置完成后旧会话仍然有效。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>攻击者无需密码即可接管任意账号，属于最直接的账号接管路径。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>高熵一次性 token、短时效并绑定账号与设备；重置前要求短信/身份二次核验；重置后强制所有会话下线；记录并通知用户。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">1.7</span><h3>多因素认证（MFA）绕过</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>短信验证码可被转发或劫持；MFA 只校验登录第一步，后续接口不查；修改绑定手机号无需任何验证。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>第二因子形同虚设，攻击者通过改绑手机彻底接管账号。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>优先 TOTP、Passkey 或硬件密钥；变更绑定手机/邮箱需二次验证并设置冷静期；MFA 状态在服务端与会话强绑定，不能只在登录时检查一次。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02 -->
+    <section id="s2">
+      <div class="sec-head"><span class="sec-no">02</span><div><h2>验证码与人机对抗</h2><div class="desc">注册、登录、发送短信、支付等敏感动作前的“人机证明”，是业务安全的第一道闸门。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">2.1</span><h3>图形验证码可被识别</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>简单数字加两条干扰线，OCR 就能识别；验证码答案存在前端 cookie 或接口明文返回。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>验证码被自动化识别，防护形同虚设，可批量注册、批量登录。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>服务端生成与校验，一次性使用并与业务会话绑定；使用成熟行为验证或第三方验证码服务；根据风险等级自适应调整难度。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">2.2</span><h3>滑块验证可脚本化绕过</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>缺口位置由前端接口返回；轨迹固定直线拖动；服务端只校验最终 x 坐标是否等于缺口位置。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>模拟人类轨迹即可通过验证，绕过人机校验后批量发起短信、注册、下单。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>服务端校验轨迹特征（耗时、加速度、抖动、过冲）；人机校验上下文加密并一次性；结合设备指纹、IP 信誉、行为序列综合判定。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">2.3</span><h3>短信验证码逻辑缺陷</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>验证码在前端校验；接口响应回显验证码；验证码用后不失效；存在测试万能码；注册场景的验证码可拿去改密码或支付。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>可任意注册账号、重置他人密码、完成敏感操作，是业务安全最常见的漏洞组合。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>全部在服务端校验；验证码与手机号、业务场景、会话三者绑定；校验通过即作废；绝不回显；上线前扫描测试后门与万能码。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">2.4</span><h3>人脸 / 活体检测绕过</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>照片、屏幕翻拍、面具攻击；虚拟摄像头注入视频流；仅前端 SDK 返回“通过”，服务端不做验签与复核。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>实名认证被冒用，金融开户、借贷、提现等场景出现直接资金风险。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>服务端权威判定 + 结果签名回传；多模态活体（动作、红外、3D 结构光）；对接权威实名源；设备环境与行为风控；高风险操作叠加人工复核。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">2.5</span><h3>验证码未绑定业务场景、可枚举</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>通过“发送验证码”接口的返回文案差异判断手机号是否已注册；验证码按手机号全局存储，不区分注册、登录、改密场景。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>用户被批量枚举，撞库目标被精确锁定；一个场景拿到的码可跨场景使用。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>统一返回文案与响应耗时；验证码按场景独立存储（scene + phone）；发送接口限频并加人机校验。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">2.6</span><h3>验证码有效期过长、重试无限</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>验证码 10 分钟有效、错误次数不限制；并发请求同时校验同一个验证码，存在竞态可重复使用。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>6 位验证码可被穷举；一次验证码被多次消费。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>短时效（5 分钟内）、错误次数上限、校验与消费用 Redis Lua 或分布式锁保证原子性；同一手机号并发请求去重。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 03 -->
+    <section id="s3">
+      <div class="sec-head"><span class="sec-no">03</span><div><h2>访问控制与权限</h2><div class="desc">你能做什么：接口鉴权、数据归属校验、角色与资源的边界。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">3.1</span><h3>水平越权（IDOR）</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>/api/order/detail?id=1001 改一下 id 就能看别人订单；导出接口按传入的 userId 拉取数据；地址、发票、合同详情接口均未校验归属。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>批量遍历即可拖走全站用户数据，是发生率最高的逻辑漏洞之一。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>资源归属以服务端会话用户为准，不信任前端传的 userId；使用不可枚举 ID 并逐条做归属校验；接口自动化越权测试纳入回归。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">3.2</span><h3>垂直越权</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>仅前端隐藏了“管理员”菜单，普通用户直接调用 /admin/* 接口仍然成功；普通员工可调用“审批通过”接口。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>普通用户提升为管理员，后台被完全控制。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>服务端统一鉴权（RBAC/ABAC），默认拒绝；接口-角色白名单；网关与服务双重校验；前端隐藏只是体验，不是安全边界。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">3.3</span><h3>未授权访问</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>新增接口忘记加鉴权注解；内部服务接口无 token 直接可访问；健康检查、统计接口暴露公开数据。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>数据与操作接口裸奔，可被直接调用、篡改或爬取。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>框架层鉴权默认开启，公开接口显式白名单；网关统一拦截未登记的路径；上线检查清单与自动化扫描。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">3.4</span><h3>批量查询与遍历</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>列表接口无分页上限，可传 pageSize=100000；按手机号查询用户信息的接口可被遍历；导出不限量。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>数据库被整表拖走；用户手机号等敏感信息被枚举。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>分页与导出限额、频率限制；敏感字段脱敏返回；查询接口加风控与审计告警；批量导出走审批。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">3.5</span><h3>权限缓存与状态不一致</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>用户被禁用后旧 token 仍可访问；角色被回收但权限缓存未刷新；离职账号未及时停用。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>已回收的权限继续生效，内部人员或被盗账号可长期潜伏。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>权限版本号或短缓存 + 变更事件广播；禁用/改密即失效；定期权限复核与账号回收流程。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 04 -->
+    <section id="s4">
+      <div class="sec-head"><span class="sec-no">04</span><div><h2>注入与输入校验</h2><div class="desc">不可信输入进入了解释器：SQL、命令、模板、XML、表达式、文件路径。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.1</span><h3>SQL 注入</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>字符串拼接 SQL：<code>where name='"+name+"'</code>；order by 字段直接拼入；搜索接口用 LIKE 拼接。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>拖库、篡改数据、写文件甚至提权；注入点可被自动化工具批量利用。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>预编译参数化查询；排序字段用白名单映射；数据库账号最小权限；错误信息不回显；WAF 仅作兜底。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.2</span><h3>NoSQL 注入</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>MongoDB 查询把请求体对象直接传入：<code>findOne({user, pass: req.body.pass})</code>，传入 <code>{"$gt":""}</code> 绕过校验。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>绕过登录、拖取数据，或通过 $where 执行慢查询拖垮实例。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>严格校验参数类型；禁止对象直接进入查询；过滤以 $ 开头的键；使用驱动提供的转义能力。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.3</span><h3>命令注入</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>ping 接口把 host 参数拼进 shell；调用 ImageMagick、ffmpeg 时用户输入进入命令行参数。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>直接获得服务器命令执行权限，可植入后门、横向移动。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>避免 shell，使用 execFile 数组参数；参数白名单与转义；最小权限运行、容器隔离；禁用危险函数。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.4</span><h3>XSS（存储型 / 反射型 / DOM 型）</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>评论、昵称提交 <code>&lt;script&gt;</code> 后原样渲染；搜索词被反射到页面；前端用 innerHTML 拼接用户输入。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>窃取 Cookie 与 token、冒充用户操作、页面挂马、蠕虫式传播。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>按输出上下文编码，模板默认转义；富文本走白名单过滤；CSP 限制脚本来源；Cookie 加 HttpOnly；敏感操作二次验证。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.5</span><h3>模板注入与表达式注入（SSTI / SpEL / OGNL）</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>用户输入被当成模板片段渲染；网关或规则引擎把参数拼进 SpEL/OGNL 表达式；消息模板支持 ${} 且未过滤。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>可构造表达式执行任意代码，属于直接 RCE。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>禁止用户输入进入模板与表达式；必须使用时用沙箱与白名单函数；及时升级模板引擎与框架；参数化渲染。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.6</span><h3>XXE（XML 外部实体注入）</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>解析用户上传或第三方推送的 XML 时开启了 DTD 与外部实体。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>读取服务器文件、发起内网探测（SSRF）、通过实体扩展造成拒绝服务。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>解析器禁用 DTD 与外部实体；优先使用 JSON；限制 XML 大小与解析深度。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.7</span><h3>反序列化漏洞</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>Java 原生反序列化接收外部数据；Fastjson 开启 autoType；Jackson 开启多态类型；缓存中读取不可信序列化对象。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>通过利用链执行任意代码，造成服务器沦陷。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>禁用危险特性（autoType、默认类型）；反序列化类白名单；升级组件；优先使用不含类型信息的纯 JSON。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.8</span><h3>路径穿越与任意文件读取</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>下载接口 <code>file=../../etc/passwd</code>；文件名含 URL 编码的 %2e%2e；上传后按原文件名保存并返回路径。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>读取配置文件、密钥、源码，甚至覆盖系统文件。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>使用文件 ID 映射真实路径；规范化路径后校验必须落在允许根目录内；禁止用户控制文件名与存储路径。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.9</span><h3>SSRF（服务端请求伪造）</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>URL 抓取、图片代理、webhook 测试功能可访问内网地址；重定向到 127.0.0.1 或云元数据 169.254.169.254。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>探测内网服务、读取云主机临时凭证、攻击内部管理后台。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>协议与域名白名单；DNS 解析后校验 IP 并禁止内网/环回/链路本地段；禁用自动重定向；出网走统一代理并审计。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.10</span><h3>任意文件上传</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>仅前端校验后缀；头像上传允许 .jsp/.php；配合解析漏洞把图片当脚本执行；上传覆盖已有配置文件。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>上传 webshell 获取服务器权限，是渗透中常见的入口。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>服务端校验魔数与扩展名白名单；随机重命名；存储到独立域名或私有对象存储并禁止执行；限制大小；病毒扫描。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">4.11</span><h3>CRLF 注入与正则拒绝服务</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>参数进入 Location 或 Set-Cookie 响应头未过滤换行；用户可控正则或超长输入触发回溯爆炸。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>响应拆分、缓存投毒、钓鱼跳转；单请求即可打满 CPU 导致服务不可用。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>过滤 CR/LF 并使用框架的安全 API；限制输入长度；正则限制复杂度并设置超时；必要时改用非正则实现。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 05 -->
+    <section id="s5">
+      <div class="sec-head"><span class="sec-no">05</span><div><h2>业务逻辑安全</h2><div class="desc">规则被绕开：金额、库存、优惠、状态机、并发。没有语法漏洞，但直接造成资损。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">5.1</span><h3>金额与数量篡改、负数攻击</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>下单请求由前端传 price、totalAmount、freight；数量传 -1 让总价变负；改折扣字段或多件商品价格错配。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>直接资金损失，可能被脚本批量套现。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>服务端按 SKU 重新计价；数量与金额上下界校验；金额用分存储避免浮点；订单与支付对账；异常价格风控拦截。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">5.2</span><h3>重放攻击与幂等缺失</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>重复提交下单或领券请求；抓包重放支付成功回调；同一个短信验证码或支付令牌被多次使用。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>重复发货、重复领券、重复入账，造成资损。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>请求幂等键（业务唯一号）；一次性 token；签名包含时间戳与随机数；订单状态机约束；回调幂等处理。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">5.3</span><h3>并发竞态（超卖 / 超提）</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>库存、余额、优惠券采用“先查询再扣减”，并用多条并发请求同时执行；提现接口并发提交多笔。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>库存超卖、优惠券超发、余额被重复提现。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>数据库原子更新或乐观锁；Redis Lua 原子扣减；唯一索引兜底；分布式锁；高并发入口改队列串行。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">5.4</span><h3>优惠券 / 积分 / 邀请裂变作弊</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>无限领券；自己邀请自己；篡改邀请关系归属；用批量小号刷满减与积分。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>营销预算被薅空，正常用户无法领到，活动效果失真。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>领取规则全部服务端校验；唯一约束（用户 + 活动 + 设备）；实名或设备限制；邀请关系防环；实时风控与事后追偿。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">5.5</span><h3>状态机跳过与流程绕过</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>跳过支付直接把订单状态改为已支付；未接单直接申请退款；试用期未结束直接转正或续期。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>免费获取商品或服务，流程控制失效。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>服务端状态机只允许合法迁移；关键状态由可信事件驱动；不向前端暴露可写状态字段；状态变更审计。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">5.6</span><h3>退款 / 提现越权与资金流向</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>修改退款单号退款到他人账户；商户后台越权查看或操作他人订单；退款金额可大于原支付金额。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>资金被转移或重复退款，属于严重资损。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>退款与原支付强关联（订单号、支付单号、金额上限）；角色与数据归属双重校验；大额提现人工审核；资金流水对账。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">5.7</span><h3>客户端定价与规则下发</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>满减、折扣、运费、会员价在前端计算后把结果传给后端；活动资格由前端判断。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>改包、改参数即可低价购买。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>计价与资格判定统一在服务端；客户端只做展示；价格规则配置化并留痕。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 06 -->
+    <section id="s6">
+      <div class="sec-head"><span class="sec-no">06</span><div><h2>接口与第三方集成</h2><div class="desc">系统之间的信任边界：回调、开放平台、内部端点、网关。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">6.1</span><h3>支付 / 回调验签缺失</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>支付回调只看 status 字段就置为已支付；不校验签名、appid、金额与订单号是否一致；回调可被重放。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>伪造支付成功，0 元下单，直接资损。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>严格验签并校验 appid、金额、订单号；回调幂等；同时用主动查单兜底；支付结果以服务端查询为准。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">6.2</span><h3>Webhook 伪造</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>Webhook 无签名，或使用固定签名；不校验时间戳，旧请求可反复重放；未限制来源 IP。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>攻击者伪造事件通知，触发发货、退款、状态变更等动作。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>HMAC 签名 + 时间戳 + 随机数防重放；来源 IP 白名单；事件 ID 幂等；敏感事件二次确认。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">6.3</span><h3>开放接口无签名或签名弱</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>仅凭 appKey 明文调用；签名算法简单且不包含时间戳/nonce；appSecret 明文存库或硬编码在客户端。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>接口被冒用、参数被篡改、被批量薅取资源。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>HMAC-SHA256 签名覆盖全部参数；时间窗校验与 nonce 去重；密钥分级与轮换；按应用配额与限流。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">6.4</span><h3>内部端点与管理组件暴露</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>公网可访问 /actuator/env、swagger、druid 监控、h2-console、Nacos 控制台、Jenkins 面板。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>配置、数据库口令、云凭证泄露，严重时直接远程命令执行。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>生产环境关闭或限制来源 IP；网关屏蔽敏感路径；加鉴权与独立管理网；把端口暴露纳入安全基线巡检。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">6.5</span><h3>网关绕过</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>通过内网 IP 直连后端服务；用大小写、双斜杠、编码路径绕过网关鉴权规则；未注册路径仍被转发。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>跳过统一鉴权、限流与审计，直接命中业务服务。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>网络层仅允许网关访问服务；服务间 mTLS；路径规范化后匹配；网关默认拒绝未登记路由。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">6.6</span><h3>参数污染与批量赋值</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>同名参数 ?id=1&amp;id=2 导致前后端取值不一致；请求体塞入 role=admin，后端直接映射进实体并入库。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>越权修改字段、绕过校验逻辑。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>使用明确定义的 DTO 白名单接收字段；拒绝未知字段；服务端只赋值允许修改的属性；多值参数明确拒绝。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">6.7</span><h3>旧接口与测试接口未下线</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>v1 老接口没有鉴权但仍在运行；测试环境接口、调试后门被打包上线；临时开的回调地址长期保留。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>绕过新版本的防护，形成稳定的隐蔽攻击通道。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>接口清单与版本治理；下线流程与流量确认；网关统一强制鉴权；上线拦截调试代码与后门。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 07 -->
+    <section id="s7">
+      <div class="sec-head"><span class="sec-no">07</span><div><h2>会话、传输与浏览器安全</h2><div class="desc">凭证怎么带、链路怎么传、浏览器怎么被利用。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">7.1</span><h3>CSRF（跨站请求伪造）</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>改密、绑定手机、删除地址接口只依赖 Cookie，无 token 校验；敏感操作用 GET 且可被图片标签触发。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>用户登录状态下被诱导执行敏感操作，甚至修改绑定后接管账号。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>CSRF Token 或 SameSite=Lax/Strict；校验 Origin/Referer；敏感操作二次验证；禁止 GET 做写操作。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">7.2</span><h3>Cookie 安全属性缺失</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>会话 Cookie 未设 HttpOnly、Secure、SameSite；token 放在 localStorage 并被任意脚本读取。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>一次 XSS 即可窃取凭证，在用户不知情下长期冒用。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>HttpOnly + Secure + SameSite；短时效与可撤销；敏感操作重新认证；减少前置端长期存放凭证。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">7.3</span><h3>HTTPS、证书与降级</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>页面混合加载 HTTP 资源；APP 关闭证书校验；未启用 HSTS，攻击者可降级到 HTTP。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>中间人窃听、篡改页面或注入恶意内容。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>全站 HTTPS、HSTS、合理的 TLS 版本与套件；APP 做证书固定；禁止忽略证书错误。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">7.4</span><h3>CORS 配置过宽</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>Access-Control-Allow-Origin 通配且允许携带凭证；直接反射请求的 Origin；允许所有方法与请求头。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>任意站点可携带用户凭证读取接口数据，等于把 XSS 放大成跨站数据泄露。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>精确白名单匹配 Origin；不使用通配 + 凭证组合；设置 Vary: Origin；只开放必要方法与请求头。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">7.5</span><h3>点击劫持</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>页面可被任意 iframe 嵌套，攻击者叠一层透明页面诱导用户点击支付、授权、删除。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>用户在不知情下完成敏感操作。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>X-Frame-Options: DENY/SAMEORIGIN 或 CSP frame-ancestors；敏感按钮二次确认。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">7.6</span><h3>开放重定向</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>登录后 redirectUrl 参数可指向任意站点，并被用于钓鱼链接；携带 token 的跳转被外泄。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>借助可信域名钓鱼，或通过 Referer 泄露敏感参数。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>跳转地址白名单或强制站内相对路径；禁止跳转时携带敏感参数；跳转前提示外部域名。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">7.7</span><h3>缓存与敏感响应</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>个人信息接口被 CDN 或代理缓存，缓存键未带用户维度；退出后浏览器缓存仍可回看敏感页面。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>用户间数据串号、共享设备上信息泄露。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>敏感接口设置 Cache-Control: no-store；缓存键包含用户或租户维度；CDN 不缓存带凭证响应。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 08 -->
+    <section id="s8">
+      <div class="sec-head"><span class="sec-no">08</span><div><h2>数据安全与隐私</h2><div class="desc">数据在采集、传输、存储、使用、导出各环节的最小必要与可追溯。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">8.1</span><h3>明文存储与弱哈希</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>密码用 MD5 甚至明文入库；手机号、身份证号明文存表；密钥与数据同库。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>一旦数据库泄露，密码可被彩虹表还原，敏感信息直接暴露。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>密码使用 Argon2/bcrypt 加盐；敏感字段加密或脱敏存储；密钥托管到 KMS 并定期轮换；数据库账号最小权限。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">8.2</span><h3>明文传输与日志泄露</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>HTTP 上传身份证照片；日志打印完整手机号、密码、token、支付报文；日志平台权限过宽。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>链路窃听，内部人员或日志泄露事件导致敏感数据扩散。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>全链路 HTTPS；敏感字段加密；日志统一脱敏与访问控制；禁止打印凭证与完整报文；日志留存与审计。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">8.3</span><h3>接口过度返回</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>用户信息接口返回密码哈希、内部备注、身份证号；商品接口返回成本价；列表接口把他人数据一并返回。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>敏感字段随接口外泄，前端不展示也早被抓包拿到。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>使用 DTO 最小返回，字段白名单；序列化时过滤敏感属性；按角色与场景脱敏；接口响应字段纳入评审。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">8.4</span><h3>敏感文件、备份与源码泄露</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>.git、.env、数据库备份 zip、导出文件放在 Web 目录或公开对象存储；旧版本源码打包在 CDN。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>源码、数据库口令、云 AK 全部泄露，往往直接导致整站失守。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>Web 根目录禁止访问点文件与备份；对象存储默认私有；导出文件走鉴权与短时签名链接；上线前扫描敏感文件。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">8.5</span><h3>数据抓取与导出失控</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>列表接口可无限翻页；导出功能不限制条数；按手机号查询的接口可批量调用。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>用户数据被爬取转卖，形成竞争对手或黑产的数据源。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>分页上限与游标限制；接口频率与行为风控；导出审批、水印与审计；敏感字段脱敏后才可导出。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">8.6</span><h3>个人信息合规</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>未告知即收集手机号与位置；超范围索权；注销后数据仍长期保留；SDK 悄悄上报设备信息。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>违反个人信息保护相关法规，面临通报、罚款与下架风险。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>告知同意与单独同意；最小必要收集；明确存储期限与删除机制；去标识化；第三方 SDK 清单化管理。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">8.7</span><h3>密钥与配置硬编码</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>代码仓库里提交了云 AK/SK、数据库密码、第三方 AppSecret；默认密钥从未更换。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>仓库或制品泄露后，云资源与第三方账号被直接接管。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>密钥统一入 KMS/配置中心并加密；代码扫描与 Git 历史清理；按环境隔离；最小权限与定期轮换。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 09 -->
+    <section id="s9">
+      <div class="sec-head"><span class="sec-no">09</span><div><h2>客户端与供应链安全</h2><div class="desc">App、小程序、前端与依赖：终端的秘密藏不住，但可以提高攻击成本。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">9.1</span><h3>客户端硬编码凭证</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>APP 内置 AppSecret；前端 JS 写死 AK/SK；小程序代码里带第三方接口密钥。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>凭证可被直接提取，攻击者以合法身份调用接口或操作云资源。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>密钥不落端，由服务端代理；短期临时凭证；调用绑定包名、签名、设备；云 AK 最小权限。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">9.2</span><h3>源码、sourcemap 与调试信息暴露</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>生产环境开启 sourcemap；预留 debug 接口；测试环境域名与测试账号直接公网可访问。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>接口清单、业务逻辑与内部地址暴露，攻击面被大幅放大。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>生产关闭 sourcemap 与调试开关；测试环境加鉴权或内网访问；前端变量区分环境；发布检查。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">9.3</span><h3>APP / 小程序抓包与重放</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>接口无签名、无时间戳；未做证书固定；参数可随意修改后重放。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>协议被逆向，接口被脚本化调用，风控形同虚设。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>请求签名 + 时间戳 + nonce；证书固定；设备环境检测（root、模拟器、改机）；关键接口叠加行为风控。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">9.4</span><h3>逆向与代码保护不足</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>代码未混淆、关键算法（加密、签名、风控参数）明文可见；无完整性校验。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>加密与风控逻辑被还原，可伪造请求或批量绕过限制。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>混淆加固与完整性校验；关键逻辑尽量放到服务端；反调试与运行环境检测；定期做客户端安全评估。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">9.5</span><h3>依赖组件与框架漏洞</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>Log4j2、Fastjson、Shiro、Struts2、旧版 Nginx/Apache 等组件存在已知漏洞；依赖长期不升级。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>公开的利用方式即可远程代码执行，攻击成本极低。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>SCA 依赖扫描与组件清单；高危漏洞设修复时限；WAF 虚拟补丁过渡；精简依赖并持续升级。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">9.6</span><h3>第三方 SDK 与供应链</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>引入的第三方脚本被篡改或劫持；SDK 过度收集上报数据；使用来源不明的镜像与依赖包。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>供应链攻击可在页面执行任意代码，或造成用户数据外泄。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>子资源完整性（SRI）与 CSP；SDK 准入评审与版本锁定；内部私有源与制品校验；依赖来源可信。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <div class="sec-head"><span class="sec-no">10</span><div><h2>文件与资源安全</h2><div class="desc">上传、下载、解析、存储：文件是数据，也是执行入口。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">10.1</span><h3>任意文件上传与下载</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>下载接口按路径读文件；上传接口允许脚本后缀；上传压缩包后解压到可访问目录。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>服务器沦陷或任意文件读取，配置与源码被窃取。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>文件 ID 映射；类型白名单与魔数校验；私有对象存储 + 短时签名 URL；禁止执行；限制大小与配额。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">10.2</span><h3>对象存储与 CDN 配置错误</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>OSS/COS 存储桶公开读写且可列目录；CDN 回源泄露内部数据；桶策略允许任意来源上传。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>用户文件、备份、日志公开可下载，甚至被覆盖篡改。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>默认私有读写；最小授权桶策略；开启访问日志与巡检；防盗链与 CDN 鉴权；禁止列出目录。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">10.3</span><h3>压缩炸弹与资源耗尽</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>上传小体积 zip 解压出超大文件；超大图片或 PDF 触发内存暴涨；批量解析任务无超时。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>单请求即可拖垮服务，造成拒绝服务。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>限制上传大小与解压比；异步队列处理；设置超时与内存上限；独立容器运行解析任务。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">10.4</span><h3>图片 / 文档处理组件漏洞</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>使用旧版 ImageMagick、libwebp、PDF 解析库处理用户上传的文件。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>特制文件触发组件漏洞，造成远程代码执行或信息泄露。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>组件及时升级；解析放到沙箱容器且禁止出网；限制文件格式与大小；异常文件隔离分析。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">10.5</span><h3>临时链接与文件权限</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>导出文件链接永久有效且可猜测；链接未绑定用户，转发即可访问；删除文件后 CDN 仍有缓存。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>越权访问与数据扩散，链接在群聊中长期传播。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>短时签名 URL 并绑定用户；下载鉴权与审计；敏感文件加密；删除时同步刷新 CDN 缓存。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 11 -->
+    <section id="s11">
+      <div class="sec-head"><span class="sec-no">11</span><div><h2>基础设施与配置安全</h2><div class="desc">主机、中间件、容器、云账号：配置错误往往比代码漏洞更致命。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">11.1</span><h3>弱口令与默认口令</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>中间件、管理后台、数据库仍使用 admin/admin 等默认口令；SSH 允许密码登录且暴露公网。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>被扫描器直接登录，主机或后台失守。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>强口令并强制修改默认值；SSH 仅密钥登录；限制来源 IP 或走堡垒机；管理入口 MFA；定期弱口令扫描。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">11.2</span><h3>中间件未授权访问</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>Redis 无密码暴露公网；MongoDB 未开启认证；Elasticsearch 可写；Docker 2375 未授权；K8s 6443 匿名；Nacos 使用默认口令。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>数据被拖走或篡改，可进一步写计划任务、挂载容器逃逸，最终接管主机。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>仅内网访问或加认证；禁用危险命令与接口；安全组最小开放；基线核查与公网暴露面巡检。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">11.3</span><h3>信息泄露与错误页面</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>报错返回完整堆栈与 SQL；Web 服务器开启目录列表；备份文件、编辑器临时文件可访问；Swagger 公网可读。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>泄露技术栈、路径、表结构，为后续攻击提供精准情报。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>统一错误页与错误码；关闭目录浏览；清理备份与临时文件；生产关闭文档端口或加鉴权；定期资产测绘。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">11.4</span><h3>云配置错误</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>安全组对 0.0.0.0/0 开放 22、3306、6379；云 AK 权限过大；未开启云审计；快照公开共享。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>公网扫描可直接命中数据库与远程登录端口，云账号泄露后全量资源失守。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>安全组白名单最小开放；云 AK 最小权限、定期轮换、禁止落盘；开启云审计与安全中心告警；快照私有。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">11.5</span><h3>容器与 Kubernetes 安全</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>容器以 root 运行、开启特权模式、挂载 docker.sock；RBAC 权限过宽；镜像来自不可信仓库且未扫描。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>单容器被突破即可逃逸到宿主机或接管整个集群。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>非 root 运行、只读根文件系统、禁用特权；最小 RBAC；网络策略隔离；镜像扫描与签名；密钥以 Secret 注入。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">11.6</span><h3>流量防护缺失</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>网关无限流与熔断；无 WAF；无 DDoS 防护；大促时无降级预案。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>接口被刷、被 CC 攻击打挂，影响正常用户与业务可用性。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>网关分层限流与熔断；WAF 与 CC 防护；CDN 与 DDoS 清洗；验证码兜底；降级与应急预案演练。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 12 -->
+    <section id="s12">
+      <div class="sec-head"><span class="sec-no">12</span><div><h2>风控与黑产对抗</h2><div class="desc">和真人对抗：设备、代理、接码、行为序列，风控是持续运营而不是一条规则。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">12.1</span><h3>批量注册与猫池、接码平台</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>接码平台提供一次性手机号，配合代理 IP 批量注册；猫池设备群发短信维持账号活跃。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>虚假账号被用于诈骗、刷量、洗钱与营销套利，平台承担连带风险。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>注册前强制人机验证；设备指纹与号段画像；新账号能力限制；实名认证；异常注册实时拦截与延迟审核。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">12.2</span><h3>短信轰炸</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>利用各业务平台的验证码接口，对同一手机号高频发送，形成骚扰。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>用户被骚扰、投诉平台；短信费用被大量消耗。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>发送前强制人机校验；按目标手机号跨业务维度限频；敏感业务二次确认；接口配额与告警；黑名单手机号保护。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">12.3</span><h3>代理池与设备伪造</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>秒拨 IP 不断切换出口；改机工具篡改设备参数；模拟器与云手机批量运行脚本。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>基于 IP 或设备的限流与封禁被轻松绕过。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>IP 信誉与画像；设备指纹 + 运行环境检测；行为序列模型；多维度交叉验证；高风险请求升级验证强度。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">12.4</span><h3>薅羊毛、刷单与黄牛</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>脚本批量领券、抢购秒杀商品；虚假邀请拉新；内部人员配合绕过限制。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>营销预算被薅空、正常用户抢不到、活动数据失真。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>规则服务端化与唯一约束；实时风控拦截；设备与实名限制；黑名单与事后追偿；活动复盘与规则迭代。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">12.5</span><h3>账号接管后的滥用</h3><span class="tag high">高危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>撞库成功后批量发送诈骗信息、改绑手机、申请退款或借贷。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>用户资金受损、平台被用于诈骗渠道，面临监管与舆情风险。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>异常登录挑战与二次验证；敏感变更冷静期与通知；会话强制下线；内容与行为风控；风险账号临时冻结。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">12.6</span><h3>风控体系缺失或可绕过</h3><span class="tag mid">中危</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>只有 IP 限流；规则写死在代码里；没有设备与行为维度；风控命中后只返回提示但业务仍成功。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>黑产换个 IP 就能继续刷，风控规则迭代慢于攻击变化。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>规则引擎 + 模型双引擎；账号、设备、IP、行为、关系多维画像；实时决策与人工审核；命中必须真正阻断；效果指标与对抗复盘。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 13 -->
+    <section id="s13">
+      <div class="sec-head"><span class="sec-no">13</span><div><h2>安全运营与合规</h2><div class="desc">看得见、查得到、修得快：日志、监控、漏洞、应急、权限与制度。</div></div></div>
+
+      <article class="item">
+        <div class="item-head"><span class="num">13.1</span><h3>日志与审计缺失</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>后台操作无日志；日志可被应用或运维删除；日志中记录明文密码；无统一留存与检索。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>攻击发生后无法溯源，内部违规行为也无法举证。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>登录、改密、权限变更、资金操作等关键行为全量审计；集中存储并防篡改；日志脱敏；设置留存期限与访问控制。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">13.2</span><h3>监控与告警不足</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>无异地登录告警；短信发送量突增无人知晓；接口异常流量无阈值告警。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>攻击已持续数日才被发现，损失被放大。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>业务指标与安全指标监控；基线告警；SIEM 关联分析；明确值班与响应时效；告警分级避免疲劳。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">13.3</span><h3>漏洞管理与补丁滞后</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>组件长期不升级；渗透测试只在上线前做过一次；漏洞报告无人跟踪到修复。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>已知漏洞长期暴露，被自动化攻击批量利用。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>资产台账与组件清单；定期扫描 + 众测/渗透；按风险等级设定修复时限；修复后复测闭环。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">13.4</span><h3>应急响应与溯源</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>没有预案，出事才临时拉群；不清楚数据在哪些表、哪些系统；对外通知口径不统一。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>处置混乱、损失扩大；错过止损与上报时限。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>应急预案与定期演练；止血、隔离、取证、恢复标准化流程；保留证据链；复盘改进与合规上报。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">13.5</span><h3>账号与权限治理</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>多人共用同一后台账号；离职员工账号未回收；测试账号带管理员权限上线。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>无法定位责任人，内部越权与数据泄露风险高。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>一人一号、最小权限；定期权限复核；离职即时回收；特权账号审批与操作审计；生产权限与测试隔离。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">13.6</span><h3>研发安全流程（SDL）</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>需求阶段不考虑安全，上线前才做一次扫描；安全卡点可被跳过；安全要求没有沉淀成规范。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>逻辑漏洞带病上线，修复成本成倍增加。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>威胁建模与安全设计评审；编码规范与安全组件库；SAST/DAST/SCA 卡点；安全测试与灰度；安全需求纳入验收。</p></div>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="item-head"><span class="num">13.7</span><h3>合规要求与制度</h3><span class="tag base">基础</span></div>
+        <div class="cols">
+          <div class="col"><span class="col-t ex">常见例子</span><p>未开展等级保护测评；未做个人信息保护影响评估；数据分类分级缺失；跨境传输无评估。</p></div>
+          <div class="col"><span class="col-t risk">安全隐患</span><p>面临通报、处罚、业务整改甚至下架。</p></div>
+          <div class="col"><span class="col-t fix">防护措施</span><p>落实等保与个保要求；数据分类分级与权限矩阵；跨境评估与合同约束；安全制度、培训与考核常态化。</p></div>
+        </div>
+      </article>
+    </section>
+
+    <footer>共 13 个安全域 · 87 条检查项 · 建议结合自身业务裁剪，并优先处理“高危”条目</footer>
+  </main>
+</div>
+
+<script>
+const links = document.querySelectorAll('.nav a');
+const sections = document.querySelectorAll('section');
+const setActive = () => {
+  let current = '';
+  sections.forEach(s => { if (s.getBoundingClientRect().top <= 140) current = s.id; });
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+};
+document.addEventListener('scroll', setActive, { passive: true });
+setActive();
+
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+const search = document.getElementById('search');
+search.addEventListener('input', () => {
+  const q = search.value.trim().toLowerCase();
+  document.querySelectorAll('section').forEach(sec => {
+    let visible = 0;
+    sec.querySelectorAll('.item').forEach(item => {
+      const hit = !q || item.innerText.toLowerCase().includes(q);
+      item.classList.toggle('hidden', !hit);
+      if (hit) visible++;
+    });
+    sec.classList.toggle('hidden', !!q && visible === 0);
+  });
+});
+</script>
+</body>
+</html>
